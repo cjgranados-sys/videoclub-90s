@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videoclub ’90s — Buscador de Series y Favoritos | Carlo Julio</title>
+  <meta name="description" content="Aplicación web conectada a la API de TVMaze para buscar series y cine, consultar sinopsis en modal y guardar favoritos con localStorage." />
+
+  <!-- Preconexión a Google Fonts antes de cargar las fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- CABECERA CINEMATOGRÁFICA -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-inner">
+      <div class="cabecera-badge">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>REC // TVMAZE API EN VIVO</span>
+      </div>
+      <h1 class="cabecera-titulo">VIDEOCLUB <em>’90s</em></h1>
+      <p class="cabecera-sub">Busca cualquier serie o película, revisa su ficha técnica y arma tu colección personal.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="grid-principal">
+
+      <!-- COLUMNA 1: BUSCADOR EN INTERNET -->
+      <section class="panel" aria-label="Buscador de series y cine">
+        <div class="panel-head">
+          <span class="panel-kicker">01 // CATÁLOGO EXTERNO</span>
+          <h2 class="panel-titulo">Buscar títulos</h2>
+        </div>
+
+        <form id="form-serie" class="form-busqueda">
+          <label for="input-serie" class="sr-only">Nombre de la serie o película</label>
+          <input type="text" id="input-serie" placeholder="Ej. Matrix, Jurassic, Goonies, Batman..." autocomplete="off" required />
+          <button type="submit" class="btn-buscar" title="Buscar en la API de TVMaze">Buscar</button>
+        </form>
+
+        <p id="estado" class="texto-estado" role="status" aria-live="polite">
+          Escribe un título arriba para consultar la base de datos.
+        </p>
+
+        <ul id="lista-series" class="lista-tarjetas"></ul>
+      </section>
+
+      <!-- COLUMNA 2: COLECCIÓN DE FAVORITOS (localStorage) -->
+      <aside class="panel panel-favoritos" aria-label="Lista de favoritos guardados">
+        <div class="panel-head">
+          <span class="panel-kicker">02 // MI ESTANTERÍA</span>
+          <h2 class="panel-titulo">Mis Favoritos</h2>
+        </div>
+
+        <p id="contador-favoritos" class="texto-estado"></p>
+        <ul id="lista-favoritos" class="lista-tarjetas"></ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor pie-inner">
+      <p>Proyecto Front-End por <strong>Carlo Julio</strong> · HTML5, CSS3 &amp; JavaScript Vanilla</p>
+      <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer" title="Consultar documentación de TVMaze API">
+        Datos vía TVMaze API ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- FICHA MODAL NATIVA <dialog> -->
+  <dialog id="modal-serie" class="modal-serie" aria-labelledby="modal-titulo">
+    <div class="modal-bar">
+      <span>FICHA TÉCNICA // ESTANTERÍA</span>
+      <button type="button" id="btn-cerrar-modal" class="btn-cerrar-modal" aria-label="Cerrar ficha" title="Cerrar ventana [ESC]">✕</button>
+    </div>
+
+    <div class="modal-contenido">
+      <img id="modal-img" src="" alt="" class="modal-img" />
+      <div class="modal-info">
+        <h3 id="modal-titulo" class="modal-titulo"></h3>
+        <p id="modal-nota" class="modal-nota"></p>
+        <p id="modal-resumen" class="modal-resumen"></p>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>

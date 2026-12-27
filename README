@@ -1,0 +1,49 @@
+# 🎬 Videoclub ’90s — Buscador de Series y Favoritos
+
+Aplicación web dinámica en **JavaScript puro (Vanilla JS)** conectada en tiempo real a la **API REST de TVMaze**. Permite buscar series y cine, consultar su ficha técnica en una ventana modal nativa y gestionar una colección personal persistente en el navegador mediante `localStorage`.
+
+🌐 **Demo en vivo:** [https://cjgranados-sys.github.io/videoclub-90s/](https://cjgranados-sys.github.io/videoclub-90s/)
+
+---
+
+## 🎯 Finalidad del proyecto
+
+Este proyecto nace como práctica aplicada para dar el salto de sitios web estáticos a una **aplicación guiada por datos externos reales**, poniendo foco en:
+
+- **Consumo asíncrono de APIs REST:** Peticiones `fetch()` con `async / await`, codificación segura de parámetros (`encodeURIComponent`) y manejo de errores con `try / catch`.
+- **Programación defensiva:** Validación de campos que pueden llegar vacíos o nulos desde la API (pósteres inexistentes, fechas de estreno o valoraciones nulas) y limpieza de etiquetas HTML en sinopsis externas para renderizar texto seguro mediante `textContent`.
+- **Gestión de estado y persistencia:** Sistema completo de favoritos con prevención de duplicados (`.some()`), borrado individual (`.filter()`) y almacenamiento persistente en el navegador (`localStorage` con `JSON.stringify` / `JSON.parse`).
+
+---
+
+## ✨ Funcionalidades principales
+
+- **Buscador en vivo:** Consulta a `api.tvmaze.com/search/shows` mostrando póster, título y fecha de estreno, con estados visuales de carga y resultados vacíos (`aria-live="polite"`).
+- **Ficha técnica en modal `<dialog>`:** Al pulsar *«Ver ficha»* se abre un modal nativo HTML5 con póster ampliado, puntuación media y sinopsis limpia. Se cierra mediante botón, tecla `ESC` o clic en el fondo oscuro.
+- **Colección de Favoritos persistente:**
+  - Botón `+ Favorito` que detecta automáticamente si un título ya fue guardado previamente al volver a buscarlo (`✓ Guardado` + estado `disabled`).
+  - Contador dinámico de títulos guardados y mensaje automático de estantería vacía resuelto en CSS puro (`:empty::after`).
+  - Eliminación individual con botón `X` sincronizada con `localStorage`.
+- **Diseño responsivo y accesibilidad (a11y):** Layout en CSS Grid (`2 columnas` en escritorio, `1 columna` en móvil), contraste cuidado sobre estética nocturna cinematográfica, tipografía mínima `14px`, etiquetas `<label>` accesibles (`.sr-only`) y `:focus-visible`.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+- **HTML5 semántico** (`<header>`, `<main>`, `<section>`, `<aside>`, `<footer>`, `<dialog>`)
+- **CSS3** (Custom Properties `:root`, CSS Grid, Flexbox, pseudo-clases `:empty` y `:disabled`, Media Queries)
+- **JavaScript ES6+** (IIFE, `fetch()`, `async / await`, manipulación del DOM con `createElement`, `localStorage`, Regex de saneamiento)
+- **API externa:** [TVMaze Public API](https://www.tvmaze.com/api) *(sin autenticación requerida)*
+
+---
+
+## 📁 Estructura del proyecto
+
+```text
+videoclub-90s/
+├── index.html          # Estructura semántica y modal <dialog>
+├── css/
+│   └── styles.css      # Estilos cinematográficos nocturnos y responsive
+├── js/
+│   └── app.js          # Lógica fetch, favoritos en localStorage y modal
+└── README.md           # Documentación del proyecto
